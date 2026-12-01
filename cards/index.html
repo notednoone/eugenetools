@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike's Cards | A Retro Bowl Collection</title>
+<meta name="description" content="Mike's Retro Bowl career highlight cards, collected in a binder.">
+<style>
+@font-face{font-family:"Jersey 15";src:url("fonts/jersey-15.woff2") format("woff2");font-display:swap}
+:root{
+  --night:#15112b; --night2:#1f1940; --panel:#2a2352; --ink:#0b0918;
+  --yellow:#ffd23f; --yellow-d:#c99a00; --red:#e8453c; --green:#3f9b3a; --green-l:#4cae46;
+  --white:#f4f1ff; --muted:#a59fd0;
+  --px:4px;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;
+  background:
+    linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%) 0 0/100% 4px,
+    radial-gradient(1200px 600px at 50% -10%,#2d2466 0%,transparent 70%),
+    var(--night);
+  min-height:100vh}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* ---------- Header: night game ---------- */
+.hero{position:relative;text-align:center;padding:56px 16px 0;overflow:hidden}
+.lights{position:absolute;inset:0 0 auto;height:120px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6vw}
+.light{width:84px;height:44px;margin-top:18px;
+  background:
+    radial-gradient(circle at 50% 50%,#fff 0 5px,transparent 6px) 0 0/14px 14px,
+    #3a3170;
+  box-shadow:0 0 0 4px var(--ink),0 0 60px 18px rgba(255,240,180,.18)}
+.light::after{content:"";display:block;width:8px;height:300px;margin:44px auto 0;background:#3a3170;box-shadow:0 0 0 4px var(--ink)}
+@media (max-width:719px){.lights{display:none}.hero{padding-top:32px}}
+.kicker{display:inline-block;background:var(--red);color:var(--white);padding:4px 14px 2px;font-size:22px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink);position:relative;z-index:1}
+h1{position:relative;z-index:1;margin:18px 0 6px;font-weight:400;font-size:clamp(64px,13vw,150px);line-height:.9;color:var(--yellow);
+  text-shadow:
+    4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),
+    4px 4px var(--ink),-4px 4px var(--ink),4px -4px var(--ink),-4px -4px var(--ink),
+    8px 8px 0 var(--red),12px 12px 0 var(--ink)}
+.tag{position:relative;z-index:1;margin:6px 0 26px;color:var(--white);font-size:clamp(22px,3vw,30px)}
+.tag b{font-weight:400;color:var(--yellow)}
+
+.scoreboard{position:relative;z-index:1;display:inline-grid;grid-auto-flow:column;gap:4px;background:var(--ink);padding:4px;margin-bottom:-28px;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.scoreboard div{background:#0f0c22;padding:6px 20px 4px;min-width:110px}
+.scoreboard span{display:block;font-size:16px;color:var(--muted)}
+.scoreboard strong{display:block;font-weight:400;font-size:44px;color:#ff9b3d;text-shadow:0 0 10px rgba(255,155,61,.55)}
+
+.field{height:120px;margin-top:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(10% - 4px),rgba(255,255,255,.75) calc(10% - 4px) 10%),
+    repeating-linear-gradient(90deg,var(--green) 0 10%,var(--green-l) 10% 20%);
+  border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+
+/* ---------- Filters ---------- */
+main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
+.controls{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:16px 18px 14px;margin:0 auto 34px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row>.label{width:96px;color:var(--yellow);font-size:22px}
+.chip{cursor:pointer;background:#3b3373;border:0;padding:5px 12px 3px;font-size:21px;box-shadow:0 0 0 3px var(--ink),3px 3px 0 3px var(--ink);transition:transform .05s}
+.chip:hover{background:#4a4190}
+.chip:active{transform:translate(3px,3px);box-shadow:0 0 0 3px var(--ink)}
+.chip[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
+.chip small{font-size:15px;opacity:.7;margin-left:4px}
+.chip.team{border-left:8px solid var(--tc,transparent)}
+.status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:19px;border-top:4px dashed #3b3373;padding-top:10px}
+.status button{background:none;border:0;color:var(--yellow);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Binder ---------- */
+.binder{display:grid;grid-template-columns:1fr;gap:40px 28px}
+@media (min-width:1240px){.binder{grid-template-columns:1fr 1fr}}
+.sheet{position:relative;padding:22px 22px 18px 64px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.05),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
+    #221c46;
+  box-shadow:0 0 0 4px var(--ink),10px 10px 0 4px rgba(0,0,0,.45)}
+.sheet::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:26px;
+  background:radial-gradient(circle,#0b0918 0 9px,#4a4190 10px 12px,transparent 13px) center/26px 33.33% repeat-y}
+.sheet-head{display:flex;justify-content:space-between;color:var(--muted);font-size:18px;margin:-6px 0 10px}
+.pockets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:719px){.pockets{grid-template-columns:repeat(2,1fr);gap:10px}.sheet{padding:18px 14px 14px 46px}.sheet::before{left:10px}}
+
+.pocket{position:relative;aspect-ratio:5/7.25;padding:7% 6% 5%;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:3px solid rgba(255,255,255,.22);border-radius:3px;overflow:visible}
+/* sleeve opening + thumb notch */
+.pocket::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:9%;
+  background:#221c46;border-bottom:3px solid rgba(255,255,255,.3);
+  -webkit-mask:radial-gradient(circle at 50% 100%,transparent 0 22px,#000 23px);mask:radial-gradient(circle at 50% 100%,transparent 0 22px,#000 23px);z-index:3;pointer-events:none}
+/* plastic sheen over the card */
+.pocket::after{content:"";position:absolute;inset:9% 0 0;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 38%,transparent 46%,transparent 62%,rgba(255,255,255,.08) 66%,transparent 70%)}
+.pocket.empty{display:grid;place-items:center;color:rgba(255,255,255,.18);font-size:20px}
+.pocket.empty::after{display:none}
+
+.card-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;z-index:1;
+  transition:transform .18s steps(4)}
+.card-btn img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.card-btn:hover,.card-btn:focus-visible{transform:translateY(-14%);z-index:4}
+.card-btn:hover img{box-shadow:0 8px 0 rgba(0,0,0,.45)}
+.pocket:has(.card-btn:hover)::before{z-index:0}
+.card-btn .peek{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--yellow);font-size:17px;padding:3px 8px 1px;opacity:0;transition:opacity .1s}
+.card-btn:hover .peek,.card-btn:focus-visible .peek{opacity:1}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state strong{display:block;color:var(--yellow);font-weight:400;font-size:40px;margin-bottom:8px}
+
+footer{text-align:center;color:var(--muted);font-size:17px;padding:0 20px 40px}
+footer a{color:var(--muted)}
+
+/* ---------- Viewer modal ---------- */
+dialog{border:0;padding:0;background:transparent;color:var(--white);max-width:none;max-height:none;width:100%;height:100%;overflow:auto}
+dialog::backdrop{background:rgba(8,6,20,.88)}
+.viewer{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px}
+.close{position:fixed;top:14px;right:14px;z-index:5;cursor:pointer;width:52px;height:52px;border:0;background:var(--red);font-size:30px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.stage{perspective:1600px;width:min(78vw,calc((100vh - 210px) * 5 / 7),520px);aspect-ratio:5/7}
+.flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1);cursor:pointer;border:0;padding:0;background:none}
+.flipper.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 4px var(--ink),12px 12px 0 4px rgba(0,0,0,.5)}
+.face img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.face.back{transform:rotateY(180deg)}
+.caption{text-align:center}
+.caption h2{margin:0;font-weight:400;font-size:40px;color:var(--yellow)}
+.caption p{margin:2px 0 0;color:var(--muted);font-size:21px}
+.vbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.vbtn{cursor:pointer;border:0;background:#3b3373;padding:8px 18px 6px;font-size:24px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.vbtn:hover{background:#4a4190}
+.vbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+.vbtn.primary{background:var(--yellow);color:var(--ink)}
+.vbtn:disabled{opacity:.35;cursor:default;transform:none}
+.hint{color:var(--muted);font-size:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .flipper,.card-btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lights" aria-hidden="true"><div class="light"></div><div class="light"></div></div>
+  <span class="kicker">A RETRO BOWL COLLECTION</span>
+  <h1>MIKE'S CARDS</h1>
+  <p class="tag">Career highlights from the <b>Retro Bowl</b> greats I've coached</p>
+  <div class="scoreboard" aria-label="Collection totals">
+    <div><span>CARDS</span><strong id="sbCards">0</strong></div>
+    <div><span>TEAMS</span><strong id="sbTeams">0</strong></div>
+    <div><span>RINGS</span><strong id="sbRings">0</strong></div>
+  </div>
+  <div class="field" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filter cards">
+    <div class="row" role="group" aria-labelledby="lblTeam"><span class="label" id="lblTeam">TEAM</span><div class="row" id="teamChips"></div></div>
+    <div class="row" role="group" aria-labelledby="lblPos"><span class="label" id="lblPos">POSITION</span><div class="row" id="posChips"></div></div>
+    <div class="row" role="group" aria-labelledby="lblSort"><span class="label" id="lblSort">SORT</span><div class="row" id="sortChips"></div></div>
+    <div class="status"><span id="showing" aria-live="polite"></span><button type="button" id="reset" hidden>Clear filters</button></div>
+  </section>
+
+  <div id="binder" class="binder"></div>
+</main>
+
+<footer>Cards built from in-game screenshots of <a href="https://www.retrobowl.me/" rel="noopener">Retro Bowl</a> by New Star Games. Fan collection, not affiliated.</footer>
+
+<dialog id="viewer" aria-label="Card viewer">
+  <div class="viewer">
+    <button class="close" type="button" id="vClose" aria-label="Close viewer">X</button>
+    <div class="stage">
+      <button class="flipper" type="button" id="flipper" aria-label="Flip card">
+        <span class="face front"><img id="vFront" alt=""></span>
+        <span class="face back"><img id="vBack" alt=""></span>
+      </button>
+    </div>
+    <div class="caption"><h2 id="vName"></h2><p id="vMeta"></p></div>
+    <div class="vbar">
+      <button class="vbtn" type="button" id="vPrev" aria-label="Previous card">&#9664; PREV</button>
+      <button class="vbtn primary" type="button" id="vFlip">FLIP CARD</button>
+      <button class="vbtn" type="button" id="vNext" aria-label="Next card">NEXT &#9654;</button>
+    </div>
+    <div class="hint">Click the card or press F to flip &middot; arrow keys to browse &middot; Esc to close</div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const MANIFEST = "data/manifest.json";
+  const POS_ORDER = ["QB","RB","WR","TE","OL","DL","LB","CB","S","K","P"];
+  const SORTS = {newest:"Newest", name:"Name", team:"Team"};
+  const state = {all:[], team:"ALL", pos:"ALL", sort:"newest", view:[], idx:0};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function perPage(){ return matchMedia("(max-width:719px)").matches ? 6 : 9; }
+
+  function chip(label, value, group, count, extra=""){
+    const on = state[group] === value;
+    return `<button type="button" class="chip ${extra}" data-g="${group}" data-v="${esc(value)}" aria-pressed="${on}">${esc(label)}${count!=null?`<small>${count}</small>`:""}</button>`;
+  }
+
+  function renderControls(){
+    // counts reflect the other filter, so you can see what a click would give you
+    const byPos = state.all.filter(c => state.pos==="ALL" || c.position===state.pos);
+    const byTeam = state.all.filter(c => state.team==="ALL" || c.team===state.team);
+    const teams = [...new Set(state.all.map(c=>c.team))].sort();
+    const posMap = new Map(); state.all.forEach(c => posMap.set(c.position, c.position_name));
+    const poss = [...posMap.keys()].sort((a,b)=>{const ia=POS_ORDER.indexOf(a),ib=POS_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)});
+
+    $("teamChips").innerHTML = chip("ALL","ALL","team",byPos.length) +
+      teams.map(t => chip(t,t,"team",byPos.filter(c=>c.team===t).length,"team")).join("");
+    $("posChips").innerHTML = chip("ALL","ALL","pos",byTeam.length) +
+      poss.map(p => `<span title="${esc(posMap.get(p))}">${chip(p,p,"pos",byTeam.filter(c=>c.position===p).length)}</span>`).join("");
+    $("sortChips").innerHTML = Object.entries(SORTS).map(([k,v]) => chip(v,k,"sort",null)).join("");
+  }
+
+  function applyFilters(){
+    let v = state.all.filter(c => (state.team==="ALL"||c.team===state.team) && (state.pos==="ALL"||c.position===state.pos));
+    const by = {
+      newest:(a,b)=> (b.added||"").localeCompare(a.added||"") || a.name.localeCompare(b.name),
+      name:(a,b)=> a.name.localeCompare(b.name),
+      team:(a,b)=> a.team.localeCompare(b.team) || a.name.localeCompare(b.name)
+    }[state.sort];
+    state.view = v.sort(by);
+  }
+
+  function renderBinder(){
+    const v = state.view, n = perPage(), b = $("binder");
+    const filtered = state.team!=="ALL" || state.pos!=="ALL";
+    $("showing").textContent = filtered
+      ? `Showing ${v.length} of ${state.all.length} cards`
+      : `${state.all.length} card${state.all.length===1?"":"s"} in the binder`;
+    $("reset").hidden = !filtered;
+
+    if (!v.length){
+      b.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><strong>NO CARDS HERE YET</strong>${state.all.length?"Nothing matches that team and position.":"The binder is empty. The first cards are on their way."}</div>`;
+      return;
+    }
+    const pages = Math.ceil(v.length / n);
+    let html = "";
+    for (let p=0; p<pages; p++){
+      html += `<section class="sheet" aria-label="Binder page ${p+1}"><div class="sheet-head"><span>PAGE ${p+1}</span><span>${p*n+1}-${Math.min((p+1)*n, v.length)}</span></div><div class="pockets">`;
+      for (let i=0; i<n; i++){
+        const k = p*n+i, c = v[k];
+        if (!c){ html += `<div class="pocket empty" aria-hidden="true">EMPTY</div>`; continue; }
+        html += `<div class="pocket"><button type="button" class="card-btn" data-i="${k}" aria-label="${esc(c.name)}, ${esc(c.position_name)}, ${esc(c.team)}. Open card">
+          <img src="data/${esc(c.thumb||c.front)}" alt="" loading="lazy" width="480" height="672">
+          <span class="peek">${esc(c.name)}</span></button></div>`;
+      }
+      html += `</div></section>`;
+    }
+    b.innerHTML = html;
+  }
+
+  function renderAll(){ renderControls(); applyFilters(); renderBinder(); }
+
+  // ---- viewer ----
+  const dlg = $("viewer"), flipper = $("flipper");
+  let lastFocus = null;
+  function show(i){
+    const c = state.view[i]; if (!c) return;
+    state.idx = i;
+    flipper.classList.remove("flipped");
+    $("vFront").src = "data/" + c.front; $("vFront").alt = `${c.name} card, front`;
+    $("vBack").src = "data/" + c.back;  $("vBack").alt = `${c.name} card, back`;
+    $("vName").textContent = c.name;
+    $("vMeta").textContent = `${c.position_name} · ${c.team}`;
+    $("vPrev").disabled = i === 0;
+    $("vNext").disabled = i === state.view.length - 1;
+    // preload neighbours
+    [i-1,i+1].forEach(j => { const n = state.view[j]; if (n){ new Image().src="data/"+n.front; new Image().src="data/"+n.back; }});
+  }
+  function open(i){ lastFocus = document.activeElement; show(i); dlg.showModal(); $("vFlip").focus(); document.body.style.overflow="hidden"; }
+  function flip(){ flipper.classList.toggle("flipped"); }
+  dlg.addEventListener("close", () => { document.body.style.overflow=""; lastFocus && lastFocus.focus(); });
+  dlg.addEventListener("click", e => { if (e.target.classList.contains("viewer")) dlg.close(); });
+  flipper.addEventListener("click", flip);
+  $("vFlip").addEventListener("click", flip);
+  $("vClose").addEventListener("click", () => dlg.close());
+  $("vPrev").addEventListener("click", () => show(state.idx-1));
+  $("vNext").addEventListener("click", () => show(state.idx+1));
+  dlg.addEventListener("keydown", e => {
+    if (e.key==="ArrowLeft") { show(state.idx-1); e.preventDefault(); }
+    else if (e.key==="ArrowRight") { show(state.idx+1); e.preventDefault(); }
+    else if (e.key==="f"||e.key==="F") flip();
+  });
+  let tx = null;
+  dlg.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+  dlg.addEventListener("touchend", e => {
+    if (tx==null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(state.idx + (dx<0?1:-1));
+  });
+
+  // ---- events ----
+  document.addEventListener("click", e => {
+    const ch = e.target.closest(".chip");
+    if (ch){ state[ch.dataset.g] = ch.dataset.v; renderAll(); document.querySelector(`.chip[data-g="${ch.dataset.g}"][data-v="${CSS.escape(ch.dataset.v)}"]`)?.focus(); return; }
+    const cb = e.target.closest(".card-btn");
+    if (cb) open(+cb.dataset.i);
+  });
+  $("reset").addEventListener("click", () => { state.team="ALL"; state.pos="ALL"; renderAll(); });
+  let lastN = perPage();
+  addEventListener("resize", () => { if (perPage()!==lastN){ lastN=perPage(); renderBinder(); }});
+
+  // ---- load ----
+  fetch(MANIFEST, {cache:"no-cache"}).then(r => r.json()).then(m => {
+    state.all = (m.cards||[]).filter(c => c && c.front && c.back && c.team && c.position);
+    $("sbCards").textContent = state.all.length;
+    $("sbTeams").textContent = new Set(state.all.map(c=>c.team)).size;
+    $("sbRings").textContent = state.all.reduce((s,c)=>s+(+c.rings||0),0);
+    renderAll();
+  }).catch(() => {
+    $("binder").innerHTML = `<div class="empty-state"><strong>CAN'T FIND THE CARDS</strong>The card list didn't load. Try refreshing the page.</div>`;
+  });
+})();
+</script>
+</body>
+</html>
