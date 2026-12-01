@@ -1,4 +1,29 @@
 {
  "updated": "2026-12-01",
- "cards": []
+ "cards": [
+  {
+   "id": "skylar-beecham-den",
+   "name": "Skylar Beecham",
+   "team": "DEN",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 3,
+   "added": "2026-12-01",
+   "thumb": "thumbs/skylar-beecham-den.png",
+   "front": "img/skylar-beecham-den-front.png",
+   "back": "img/skylar-beecham-den-back.png"
+  },
+  {
+   "id": "javonte-deossie-bal",
+   "name": "Javonte DeOssie",
+   "team": "BAL",
+   "position": "QB",
+   "position_name": "Quarterback",
+   "rings": 4,
+   "added": "2026-12-01",
+   "thumb": "thumbs/javonte-deossie-bal.png",
+   "front": "img/javonte-deossie-bal-front.png",
+   "back": "img/javonte-deossie-bal-back.png"
+  }
+ ]
 }
