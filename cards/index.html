@@ -58,8 +58,10 @@ h1{position:relative;z-index:1;margin:18px 0 6px;font-weight:400;font-size:clamp
 /* ---------- Filters ---------- */
 main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 .controls{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:16px 18px 14px;margin:0 auto 34px;display:grid;gap:12px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.row>.label{width:96px;color:var(--yellow);font-size:22px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:12px}
+.fgroup>.label{color:var(--yellow);font-size:22px}
 .chip{cursor:pointer;background:#3b3373;border:0;padding:5px 12px 3px;font-size:21px;box-shadow:0 0 0 3px var(--ink),3px 3px 0 3px var(--ink);transition:transform .05s}
 .chip:hover{background:#4a4190}
 .chip:active{transform:translate(3px,3px);box-shadow:0 0 0 3px var(--ink)}
@@ -80,9 +82,11 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
   box-shadow:0 0 0 4px var(--ink),10px 10px 0 4px rgba(0,0,0,.45)}
 .sheet::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:26px;
   background:radial-gradient(circle,#0b0918 0 9px,#4a4190 10px 12px,transparent 13px) center/26px 33.33% repeat-y}
+.sheet.odd{padding:22px 64px 18px 22px}
+.sheet.odd::before{left:auto;right:18px}
 .sheet-head{display:flex;justify-content:space-between;color:var(--muted);font-size:18px;margin:-6px 0 10px}
 .pockets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:719px){.pockets{grid-template-columns:repeat(2,1fr);gap:10px}.sheet{padding:18px 14px 14px 46px}.sheet::before{left:10px}}
+@media (max-width:719px){.pockets{grid-template-columns:repeat(2,1fr);gap:10px}.sheet{padding:18px 14px 14px 46px}.sheet::before{left:10px}.sheet.odd{padding:18px 46px 14px 14px}.sheet.odd::before{left:auto;right:10px}}
 
 .pocket{position:relative;aspect-ratio:5/7.25;padding:7% 6% 5%;
   background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
@@ -149,16 +153,17 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   <div class="scoreboard" aria-label="Collection totals">
     <div><span>CARDS</span><strong id="sbCards">0</strong></div>
     <div><span>TEAMS</span><strong id="sbTeams">0</strong></div>
-    <div><span>RINGS</span><strong id="sbRings">0</strong></div>
   </div>
   <div class="field" aria-hidden="true"></div>
 </header>
 
 <main>
   <section class="controls" aria-label="Filter cards">
-    <div class="row" role="group" aria-labelledby="lblTeam"><span class="label" id="lblTeam">TEAM</span><div class="row" id="teamChips"></div></div>
-    <div class="row" role="group" aria-labelledby="lblPos"><span class="label" id="lblPos">POSITION</span><div class="row" id="posChips"></div></div>
-    <div class="row" role="group" aria-labelledby="lblSort"><span class="label" id="lblSort">SORT</span><div class="row" id="sortChips"></div></div>
+    <div class="filters">
+      <div class="fgroup" role="group" aria-labelledby="lblTeam"><span class="label" id="lblTeam">TEAM</span><div class="row" id="teamChips"></div></div>
+      <div class="fgroup" role="group" aria-labelledby="lblPos"><span class="label" id="lblPos">POSITION</span><div class="row" id="posChips"></div></div>
+      <div class="fgroup" role="group" aria-labelledby="lblSort"><span class="label" id="lblSort">SORT</span><div class="row" id="sortChips"></div></div>
+    </div>
     <div class="status"><span id="showing" aria-live="polite"></span><button type="button" id="reset" hidden>Clear filters</button></div>
   </section>
 
@@ -242,7 +247,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     const pages = Math.ceil(v.length / n);
     let html = "";
     for (let p=0; p<pages; p++){
-      html += `<section class="sheet" aria-label="Binder page ${p+1}"><div class="sheet-head"><span>PAGE ${p+1}</span><span>${p*n+1}-${Math.min((p+1)*n, v.length)}</span></div><div class="pockets">`;
+      html += `<section class="sheet${p%2===0?" odd":""}" aria-label="Binder page ${p+1}"><div class="sheet-head"><span>PAGE ${p+1}</span><span>${p*n+1}-${Math.min((p+1)*n, v.length)}</span></div><div class="pockets">`;
       for (let i=0; i<n; i++){
         const k = p*n+i, c = v[k];
         if (!c){ html += `<div class="pocket empty" aria-hidden="true">EMPTY</div>`; continue; }
@@ -310,7 +315,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     state.all = (m.cards||[]).filter(c => c && c.front && c.back && c.team && c.position);
     $("sbCards").textContent = state.all.length;
     $("sbTeams").textContent = new Set(state.all.map(c=>c.team)).size;
-    $("sbRings").textContent = state.all.reduce((s,c)=>s+(+c.rings||0),0);
     renderAll();
   }).catch(() => {
     $("binder").innerHTML = `<div class="empty-state"><strong>CAN'T FIND THE CARDS</strong>The card list didn't load. Try refreshing the page.</div>`;
