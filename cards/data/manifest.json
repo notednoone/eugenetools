@@ -2,42 +2,6 @@
  "updated": "2026-12-01",
  "cards": [
   {
-   "id": "skylar-beecham-den",
-   "name": "Skylar Beecham",
-   "team": "DEN",
-   "position": "WR",
-   "position_name": "Wide Receiver",
-   "rings": 3,
-   "added": "2026-12-01",
-   "thumb": "thumbs/skylar-beecham-den.png",
-   "front": "img/skylar-beecham-den-front.png",
-   "back": "img/skylar-beecham-den-back.png"
-  },
-  {
-   "id": "lano-ebukam-was",
-   "name": "Lano Ebukam",
-   "team": "WAS",
-   "position": "WR",
-   "position_name": "Wide Receiver",
-   "rings": 3,
-   "added": "2026-12-01",
-   "thumb": "thumbs/lano-ebukam-was.png",
-   "front": "img/lano-ebukam-was-front.png",
-   "back": "img/lano-ebukam-was-back.png"
-  },
-  {
-   "id": "julian-weeks-den",
-   "name": "Julian Weeks",
-   "team": "DEN",
-   "position": "WR",
-   "position_name": "Wide Receiver",
-   "rings": 3,
-   "added": "2026-12-01",
-   "thumb": "thumbs/julian-weeks-den.png",
-   "front": "img/julian-weeks-den-front.png",
-   "back": "img/julian-weeks-den-back.png"
-  },
-  {
    "id": "javonte-deossie-bal",
    "name": "Javonte DeOssie",
    "team": "BAL",
@@ -48,30 +12,6 @@
    "thumb": "thumbs/javonte-deossie-bal.png",
    "front": "img/javonte-deossie-bal-front.png",
    "back": "img/javonte-deossie-bal-back.png"
-  },
-  {
-   "id": "jacob-knight-pit",
-   "name": "Jacob Knight",
-   "team": "PIT",
-   "position": "WR",
-   "position_name": "Wide Receiver",
-   "rings": 1,
-   "added": "2026-12-01",
-   "thumb": "thumbs/jacob-knight-pit.png",
-   "front": "img/jacob-knight-pit-front.png",
-   "back": "img/jacob-knight-pit-back.png"
-  },
-  {
-   "id": "donnell-boyle-buf",
-   "name": "Donnell Boyle",
-   "team": "BUF",
-   "position": "WR",
-   "position_name": "Wide Receiver",
-   "rings": 3,
-   "added": "2026-12-01",
-   "thumb": "thumbs/donnell-boyle-buf.png",
-   "front": "img/donnell-boyle-buf-front.png",
-   "back": "img/donnell-boyle-buf-back.png"
   }
  ]
 }
