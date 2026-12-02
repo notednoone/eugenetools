@@ -142,6 +142,9 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 .shot.card img{height:380px;border-radius:12px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
 .shot figcaption{margin-top:12px;font-size:19px;color:var(--muted)}
 .becomes{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 20px;color:var(--yellow);font-size:26px;letter-spacing:3px}
+.becomes.first{margin:0 0 20px}
+.becomes i{white-space:nowrap}
+@media (max-width:479px){.becomes{font-size:18px;letter-spacing:1px;gap:8px}.becomes::before,.becomes::after{width:22px}}
 .becomes::before,.becomes::after{content:"";height:4px;width:min(160px,18vw);background:repeating-linear-gradient(90deg,var(--yellow) 0 12px,transparent 12px 20px)}
 .becomes i{font-style:normal;display:inline-block;background:var(--yellow);color:var(--ink);padding:6px 14px 3px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
 .about-note{margin:22px auto 0;max-width:640px;text-align:center;font-size:19px;line-height:1.25;color:var(--muted);text-wrap:balance}
@@ -269,16 +272,17 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     <h2 id="aboutHead">WHAT IS THIS?</h2>
     <div class="about-panel">
       <p class="about-lead">Every card here is made by <b>Retro Bowl Card Maker</b>. It takes two photos from the game and turns them into a two-sided trading card.</p>
-      <span class="stage-label">TWO PHOTOS FROM THE GAME</span>
+      <div class="becomes first" aria-hidden="true"><i>TWO PHOTOS FROM THE GAME</i></div>
+      <span class="sr">Two photos from the game</span>
       <div class="before">
-        <figure class="shot"><img src="data/demo/player-photo.jpg" alt="Phone photo of the Retro Bowl roster screen showing quarterback Javonte DeOssie's face" width="420" height="746" loading="lazy"><figcaption>The player's face</figcaption></figure>
-        <figure class="shot"><img src="data/demo/stats-screen.jpg" alt="Phone photo of Javonte DeOssie's career stats screen in Retro Bowl" width="1000" height="562" loading="lazy"><figcaption>The player's stats screen</figcaption></figure>
+        <figure class="shot"><img src="data/demo/player-photo.jpg" alt="Phone photo of Robert Sarell's roster card in Retro Bowl: QB, five stars, BUF" width="480" height="619" loading="lazy"><figcaption>The player's face</figcaption></figure>
+        <figure class="shot"><img src="data/demo/stats-screen.jpg" alt="Phone photo of Robert Sarell's stats screen in Retro Bowl, showing his career passing stats" width="1000" height="563" loading="lazy"><figcaption>The player's stats screen</figcaption></figure>
       </div>
       <div class="becomes" aria-hidden="true"><i>BECOMES</i></div>
       <span class="stage-label">ONE PLAYER CARD</span>
       <div class="after">
-        <figure class="shot card"><img src="data/demo/card-front.png" alt="Front of Javonte DeOssie's card: pixel portrait, Quarterback, BAL, 29,430 passing yards and 419 touchdowns" width="600" height="840" loading="lazy"><figcaption>Front</figcaption></figure>
-        <figure class="shot card"><img src="data/demo/card-back.png" alt="Back of Javonte DeOssie's card: 80% completion signature achievement, per-game stats, 4 Retro Bowl rings, awards and career line" width="600" height="840" loading="lazy"><figcaption>Back</figcaption></figure>
+        <figure class="shot card"><img src="data/demo/card-front.png" alt="Front of Robert Sarell's card: pixel portrait, Quarterback, BUF, 20,900 passing yards and 237 touchdowns" width="600" height="840" loading="lazy"><figcaption>Front</figcaption></figure>
+        <figure class="shot card"><img src="data/demo/card-back.png" alt="Back of Robert Sarell's card: 275 yards a game signature achievement, key stats, 3 Retro Bowl rings, 4 MVP awards and career line" width="600" height="840" loading="lazy"><figcaption>Back</figcaption></figure>
       </div>
       <p class="about-note">It reads the numbers, rebuilds the player's face and pose from the game's own pixels, puts him in his team's colors, and picks the stats that stand out.</p>
     </div>
