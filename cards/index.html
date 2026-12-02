@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Retro Bowl Card Collection (Prototype)</title>
-<meta name="description" content="Career highlight cards from one Retro Bowl save: 30 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<meta name="description" content="Career highlight cards from one Retro Bowl save: 9 teams, 4 seasons each, 1 coach. Flip through the binder.">
 <link rel="canonical" href="https://eugene.tools/cards/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="eugene.tools">
 <meta property="og:url" content="https://eugene.tools/cards/">
 <meta property="og:title" content="A Retro Bowl Card Collection (Prototype)">
-<meta property="og:description" content="Career highlight cards from one Retro Bowl save: 30 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<meta property="og:description" content="Career highlight cards from one Retro Bowl save: 9 teams, 4 seasons each, 1 coach. Flip through the binder.">
 <meta property="og:image" content="https://eugene.tools/cards/og-image.png">
 <meta property="og:image:secure_url" content="https://eugene.tools/cards/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="30 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
+<meta property="og:image:alt" content="9 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A Retro Bowl Card Collection (Prototype)">
-<meta name="twitter:description" content="Career highlight cards from one Retro Bowl save: 30 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<meta name="twitter:description" content="Career highlight cards from one Retro Bowl save: 9 teams, 4 seasons each, 1 coach. Flip through the binder.">
 <meta name="twitter:image" content="https://eugene.tools/cards/og-image.png">
-<meta name="twitter:image:alt" content="30 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
+<meta name="twitter:image:alt" content="9 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
 <style>
 @font-face{font-family:"Jersey 15";src:url("fonts/jersey-15.woff2") format("woff2");font-display:swap}
 :root{
@@ -121,6 +121,14 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 .cast.from-l{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.25) 40%,transparent 75%)}
 .cast.from-r{background:linear-gradient(270deg,rgba(0,0,0,.7),rgba(0,0,0,.25) 40%,transparent 75%)}
 
+.pc{position:absolute;z-index:5;pointer-events:none}
+.pc-layer{position:absolute;inset:0}
+.pc-front>.sheet{position:absolute;top:0}
+.pc-back{position:absolute;left:0;top:0;transform-origin:0 0}
+.pc-back>.sheet{width:100%;height:100%}
+.pc .stripe{position:absolute;left:0;top:0;height:6000px;transform-origin:0 0}
+.pc-shadow .stripe{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 45%,transparent)}
+.pc-flapshade .stripe{background:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 10%,rgba(0,0,0,0) 30%,rgba(0,0,0,.22) 100%)}
 .updates{margin:56px auto 0;max-width:900px}
 .updates h2{margin:0 0 14px;font-weight:400;font-size:44px;color:var(--yellow);text-align:center;
   text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),6px 6px 0 var(--red)}
@@ -213,7 +221,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 <header class="hero">
   <div class="lights" aria-hidden="true"><div class="light"></div><div class="light"></div></div>
   <div class="kickers"><span class="kicker">A RETRO BOWL CARD COLLECTION</span><span class="proto" title="Still in progress: cards and features are being added">PROTOTYPE</span></div>
-  <h1><span>30 TEAMS,</span> <span>4 SEASONS EACH,</span> <span>1 COACH</span></h1>
+  <h1><span>9 TEAMS,</span> <span>4 SEASONS EACH,</span> <span>1 COACH</span></h1>
   <p class="tag">Career highlights from the <b>Retro Bowl</b> greats I've coached</p>
   <p class="save">Every player here comes from one save file, where I coached almost every team in the league for four seasons each.</p>
   <div class="field" aria-hidden="true"></div>
@@ -420,71 +428,96 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   }
 
   const reduceMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const EASE = "cubic-bezier(.45,.05,.3,1)", DUR = 950;
+  const DUR = 1150;
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;   // slow corner lift, quick sweep, soft landing
 
+  // clip a polygon to the half-plane where f(point) >= 0
+  function clipPoly(pts, f){
+    const out = [];
+    for (let i=0; i<pts.length; i++){
+      const a = pts[i], b = pts[(i+1)%pts.length], fa = f(a), fb = f(b);
+      if (fa >= 0) out.push(a);
+      if ((fa >= 0) !== (fb >= 0)){ const t = fa/(fa-fb); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]); }
+    }
+    return out;
+  }
+  const polyCSS = pts => pts.length < 3 ? "polygon(0 0,0 0,0 0)" : "polygon(" + pts.map(p => p[0].toFixed(1)+"px "+p[1].toFixed(1)+"px").join(",") + ")";
+
+  // Page turn as a corner peel. Geometry is always "turn the right-hand page to the left";
+  // turning back plays the same turn in reverse.
   function turn(dir){
     if (busy || !state.view.length) return;
     const s = step(), from = state.page, to = from + dir*s;
     if (to < 0 || to > lastStart()) return;
     if (reduceMotion()){ state.page = to; renderBinder(); return; }
     busy = true;
-    const book = $("binder");
-    const anims = [];
-    let flip, rect;
-    const box = el => { const r = el.getBoundingClientRect(), br = book.getBoundingClientRect(); return {x:r.left-br.left, y:r.top-br.top, w:r.width, h:r.height}; };
-    const makeFlip = (r, origin, front, back, curlSide) => {
-      const f = document.createElement("div");
-      f.className = "flip";
-      f.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;transform-origin:${origin}`;
-      f.innerHTML = `<div class="pface front">${front}<i class="shade"></i><i class="curl ${curlSide}"></i></div><div class="pface back">${back}<i class="shade"></i></div>`;
-      book.appendChild(f); return f;
-    };
-    const cast = (sheet, cls, frames) => { const c = document.createElement("i"); c.className = "cast " + cls; sheet.appendChild(c); anims.push(c.animate(frames, {duration:DUR, easing:EASE, fill:"forwards"})); };
-
-    if (s === 2){
-      if (dir > 0){
-        // right page lifts off the spine and lands on the left
-        book.innerHTML = spreadHTML(from, to+1);
-        const [L, R] = book.querySelectorAll(".spread > .sheet");
-        flip = makeFlip(box(R), "left center", sheetHTML(from+1), sheetHTML(to), "r");
-        anims.push(flip.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-35deg)",offset:.25},{transform:"rotateY(-90deg)",offset:.5},{transform:"rotateY(-180deg)"}], {duration:DUR, easing:EASE, fill:"forwards"}));
-        cast(R, "from-l", [{opacity:.9},{opacity:.4,offset:.5},{opacity:0}]);
-        cast(L, "from-r", [{opacity:0},{opacity:0,offset:.5},{opacity:.7}]);
-      } else {
-        // left page lifts and lands back on the right
-        book.innerHTML = spreadHTML(to, from+1);
-        const [L, R] = book.querySelectorAll(".spread > .sheet");
-        flip = makeFlip(box(L), "right center", sheetHTML(from), sheetHTML(to+1), "l");
-        anims.push(flip.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(35deg)",offset:.25},{transform:"rotateY(90deg)",offset:.5},{transform:"rotateY(180deg)"}], {duration:DUR, easing:EASE, fill:"forwards"}));
-        cast(L, "from-r", [{opacity:.9},{opacity:.4,offset:.5},{opacity:0}]);
-        cast(R, "from-l", [{opacity:0},{opacity:0,offset:.5},{opacity:.7}]);
-      }
+    const book = $("binder"), spread = s === 2;
+    const base = dir > 0 ? from : to;                     // spread the forward turn starts from
+    let frontHTML, backSheet;
+    if (spread){
+      book.innerHTML = spreadHTML(base, base+3);          // left page of base, right page after the turn
+      frontHTML = sheetHTML(base+1); backSheet = sheetHTML(base+2);
     } else {
-      if (dir > 0){
-        // single page: current page turns away over the left edge
-        book.innerHTML = spreadHTML(to, null);
-        const P = book.querySelector(".spread > .sheet");
-        flip = makeFlip(box(P), "left center", sheetHTML(from), backHTML(), "r");
-        anims.push(flip.animate([{transform:"rotateY(0deg)",opacity:1},{transform:"rotateY(-90deg)",opacity:1,offset:.5},{transform:"rotateY(-160deg)",opacity:0}], {duration:DUR, easing:EASE, fill:"forwards"}));
-        cast(P, "from-l", [{opacity:.9},{opacity:0}]);
-      } else {
-        // previous page swings back in from the left edge
-        const P0 = book.querySelector(".spread > .sheet");
-        flip = makeFlip(box(P0), "left center", sheetHTML(to), backHTML(), "r");
-        anims.push(flip.animate([{transform:"rotateY(-160deg)",opacity:0},{transform:"rotateY(-90deg)",opacity:1,offset:.5},{transform:"rotateY(0deg)",opacity:1}], {duration:DUR, easing:EASE, fill:"forwards"}));
-        cast(P0, "from-l", [{opacity:0},{opacity:.8}]);
-      }
+      book.innerHTML = spreadHTML(dir > 0 ? to : from, null);
+      frontHTML = sheetHTML(dir > 0 ? from : to); backSheet = backHTML();
     }
-    // lighting on the turning page: darkens as it lifts, a bright roll runs along its free edge
-    const [fs, bs] = flip.querySelectorAll(".shade");
-    const fwd = s === 2 || dir > 0;
-    anims.push(fs.animate(fwd ? [{opacity:0},{opacity:.75,offset:.5},{opacity:.75}] : [{opacity:.75},{opacity:.75,offset:.5},{opacity:0}], {duration:DUR, easing:EASE, fill:"forwards"}));
-    anims.push(bs.animate(fwd ? [{opacity:.75},{opacity:.75,offset:.5},{opacity:0}] : [{opacity:0},{opacity:.75,offset:.5},{opacity:.75}], {duration:DUR, easing:EASE, fill:"forwards"}));
-    anims.push(flip.querySelector(".curl").animate(fwd ? [{width:"0px"},{width:"90px",offset:.3},{width:"0px",offset:.5},{width:"0px"}] : [{width:"0px"},{width:"0px",offset:.5},{width:"90px",offset:.7},{width:"0px"}], {duration:DUR, easing:EASE, fill:"forwards"}));
+    const sheets = book.querySelectorAll(".spread > .sheet");
+    const pageEl = spread ? sheets[1] : sheets[0];
+    const br = book.getBoundingClientRect(), pr = pageEl.getBoundingClientRect();
+    const w = pr.width, h = pr.height, ox = spread ? w : 0;   // ox = spine (rings) x inside the layer box
+    const pc = document.createElement("div");
+    pc.className = "pc";
+    pc.style.cssText = `left:${pr.left-br.left-ox}px;top:${pr.top-br.top}px;width:${spread?2*w:w}px;height:${h}px;overflow:${spread?"visible":"hidden"}`;
+    pc.innerHTML = `<div class="pc-layer pc-shadow"><i class="stripe"></i></div>
+      <div class="pc-layer pc-front">${frontHTML}</div>
+      <div class="pc-layer pc-backwrap"><div class="pc-layer pc-backclip"><div class="pc-back" style="width:${w}px;height:${h}px">${backSheet}</div></div></div>
+      <div class="pc-layer pc-flapshade"><i class="stripe"></i></div>`;
+    book.appendChild(pc);
+    const front = pc.querySelector(".pc-front"), fs = front.firstElementChild;
+    fs.style.cssText = `left:${ox}px;width:${w}px;height:${h}px`;
+    const shadow = pc.querySelector(".pc-shadow"), shStripe = shadow.firstElementChild;
+    const backwrap = pc.querySelector(".pc-backwrap"), backclip = pc.querySelector(".pc-backclip"), back = pc.querySelector(".pc-back");
+    const flapshade = pc.querySelector(".pc-flapshade"), flStripe = flapshade.firstElementChild;
+    const rect = [[ox,0],[ox+w,0],[ox+w,h],[ox,h]];
+    const finalLeft = ox - w, B = 0.6*w;
 
-    Promise.all(anims.map(a => a.finished)).then(() => {
-      state.page = to; busy = false; renderBinder();
-    });
+    function frame(e){
+      const th = Math.PI*e;
+      const O = [ox+w, 0], C = [ox + w - 2*w*e, B*Math.sin(th)];
+      let nx = O[0]-C[0], ny = O[1]-C[1]; const len = Math.hypot(nx, ny);
+      if (len < 0.5){                                       // flat: nothing folded yet
+        front.style.clipPath = "none"; backclip.style.clipPath = shadow.style.clipPath = flapshade.style.clipPath = polyCSS([]);
+        return;
+      }
+      nx /= len; ny /= len;
+      const M = [(O[0]+C[0])/2, (O[1]+C[1])/2];
+      const side = p => (p[0]-M[0])*nx + (p[1]-M[1])*ny;    // > 0: the part being lifted
+      const lifted = clipPoly(rect, side), flat = clipPoly(rect, p => -side(p));
+      const refl = p => { const d = 2*side(p); return [p[0]-d*nx, p[1]-d*ny]; };
+      const flap = lifted.map(refl);
+      front.style.clipPath = polyCSS(flat);
+      shadow.style.clipPath = polyCSS(lifted);
+      backclip.style.clipPath = flapshade.style.clipPath = polyCSS(flap);
+      // back of the sheet: mirror across the rings, then across the fold (a rotation, so it reads correctly)
+      const T = (px, py) => refl([2*ox - (finalLeft+px), py]);
+      const p0 = T(0,0), p1 = T(1,0), p2 = T(0,1);
+      back.style.transform = `matrix(${p1[0]-p0[0]},${p1[1]-p0[1]},${p2[0]-p0[0]},${p2[1]-p0[1]},${p0[0]},${p0[1]})`;
+      const ang = Math.atan2(ny, nx), bend = Math.sin(th);
+      shStripe.style.width = (24 + 150*bend) + "px";
+      shStripe.style.transform = `translate(${M[0]}px,${M[1]}px) rotate(${ang}rad) translateY(-3000px)`;
+      flStripe.style.width = Math.max(40, 0.55*len) + "px";
+      flStripe.style.transform = `translate(${M[0]}px,${M[1]}px) rotate(${ang+Math.PI}rad) translateY(-3000px)`;
+      backwrap.style.filter = `drop-shadow(${(-nx*9).toFixed(1)}px ${(-ny*9).toFixed(1)}px 10px rgba(0,0,0,.5))`;
+    }
+    const forward = dir > 0, t0 = performance.now();
+    frame(forward ? 0 : 1);
+    function tick(now){
+      const t = Math.min(1, (now - t0)/DUR), e = forward ? ease(t) : 1 - ease(t);
+      frame(e);
+      if (t < 1) requestAnimationFrame(tick);
+      else { state.page = to; busy = false; renderBinder(); }
+    }
+    requestAnimationFrame(tick);
   }
   ["barPrev","sidePrev"].forEach(id => $(id).addEventListener("click", () => turn(-1)));
   ["barNext","sideNext"].forEach(id => $(id).addEventListener("click", () => turn(1)));
