@@ -111,7 +111,17 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 .updates{margin:56px auto 0;max-width:900px}
 .updates h2{margin:0 0 14px;font-weight:400;font-size:44px;color:var(--yellow);text-align:center;
   text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),6px 6px 0 var(--red)}
-.log{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:30px 24px;text-align:center}
+.log{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:22px 28px 10px}
+.log-title{margin:0 0 6px;color:var(--muted);font-size:19px;text-align:center}
+.entry{padding:16px 0 14px;border-top:4px dashed #3b3373}
+.entry:first-of-type{border-top:0}
+.entry h3{margin:0 0 8px;font-weight:400;font-size:28px;line-height:1.05;color:var(--white)}
+.ver{display:inline-block;background:var(--yellow);color:var(--ink);font-size:21px;padding:2px 9px 0;margin-right:8px;vertical-align:3px;box-shadow:3px 3px 0 var(--ink)}
+.entry ul{margin:0;padding:0;list-style:none}
+.entry li{position:relative;padding-left:22px;margin:5px 0;font-size:20px;line-height:1.15;color:#d9d4f5}
+.entry li::before{content:"";position:absolute;left:4px;top:.42em;width:8px;height:8px;background:var(--red)}
+.entry code{font-family:inherit;color:var(--yellow)}
+@media (max-width:719px){.log{padding:16px 16px 6px}.entry h3{font-size:24px}.entry li{font-size:18px}}
 .soon{margin:0;font-size:34px;color:var(--muted);letter-spacing:4px}
 .soon::after{content:"_";animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -225,11 +235,68 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 
   <section class="updates" aria-labelledby="updHead">
     <h2 id="updHead">UPDATES</h2>
-    <div class="log" id="updatesLog"><p class="soon">COMING SOON</p></div>
+    <div class="log" id="updatesLog">
+      <p class="log-title">Retro Bowl Card Maker changelog</p>
+      <article class="entry"><h3><span class="ver">v1.0</span> First full batch (28 cards)</h3><ul>
+        <li>28 cards built and saved to the cards folder: 7 QB, 6 RB, 5 WR, 4 TE, 6 defense.</li>
+        <li>Unclear digits checked with high-contrast crops and against the player's other stats.</li>
+        <li>Hall of Fame record screens used for signature achievements (Hand, Duck, Succop, Moton).</li>
+        <li>Face builder fixed for pale skin, light hair and blue eyes, and fills gaps inside the head.</li>
+        <li>Walker's face built from a cleaner photo, because his newer photo had glare.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.8</span> Front portrait polish</h3><ul>
+        <li>Players wear shoulder pads in the front portrait, not a jersey.</li>
+        <li>Position letters in white at the top right of the photo.</li>
+        <li>Career games badge added next to the name.</li>
+        <li>"Signature Achievement" label removed and the box shortened.</li>
+        <li>DL and LB only: wider arms, taller pads, and the gaps beside the neck filled in.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.7</span> Poses on the back</h3><ul>
+        <li>All poses face right.</li>
+        <li>WR/TE: jumping catch, with a lighter far arm and a ball that never matches the arm colour.</li>
+        <li>QB: throwing pose, scaled down.</li>
+        <li>DL: down stance. LB: crouch with arms out. DB: running pose.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.6</span> Position rules</h3><ul>
+        <li>RB backs show rushing stats on the left and receiving stats on the right.</li>
+        <li>QB cards have no rushing stats.</li>
+        <li>Zero fumbles is never used as a highlight. Hall of Fame status is never shown.</li>
+        <li>Defensive cards use tackles, interceptions, sacks and forced fumbles.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.5</span> Team colours and uniforms</h3><ul>
+        <li>Colours for all 32 teams. No white on uniforms.</li>
+        <li>Jersey and helmet use the team's main colour. Helmet has a 1-block logo in the second colour.</li>
+        <li>Pants are the main colour with one stripe in the second colour. Teams with a bright main colour get pants in the second colour instead.</li>
+        <li>Rings are silver with a gem in the team's main colour. Stars are gold, with half stars.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.4</span> Toolkit and workflow</h3><ul>
+        <li><code>retro-bowl-card</code> skill and the <code>card_tools.py</code> toolkit saved to the project.</li>
+        <li>Each card saves a front PNG, a back PNG and a .json data file, for the future gallery.</li>
+        <li>MikesFootball folders connected. First test card made from a real player (Sarell).</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.3</span> Use the game's own art</h3><ul>
+        <li>Award medals copied from the game. Only awards the player has won are shown.</li>
+        <li>Player faces and sprites rebuilt from the game's pixels, never hand-drawn.</li>
+        <li>Flat blue portrait background. Back uses a generated field, slightly blurred.</li>
+        <li>Cleaner pixels on photos taken of a TV.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.2</span> Card content and layout</h3><ul>
+        <li>Player renamed Ron Stewart. A standout stat is used as the "signature achievement", otherwise a core stat.</li>
+        <li>Font switched to Jersey 15, because the old font's 2 and 5 were hard to read.</li>
+        <li>Team shown as a 3-letter code. Front shows the face only. The action shot moved to the back.</li>
+        <li>"Career Highlight" label added under the name. Position bar split by a diagonal slash in the team colours.</li>
+        <li>Back stats no longer boxed. Career line added. Retro Bowl wins shown as rings.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.1</span> Plan and first mockup</h3><ul>
+        <li>The project is a photo-to-card app for Retro Bowl (Switch), for personal use.</li>
+        <li>First card made (Bo Mosley), styled like a Hearthstone or Magic: The Gathering card.</li>
+        <li>Front shows name, action shot, team and 2 career highlights. Back shows achievements.</li>
+      </ul></article>
+    </div>
   </section>
 </main>
 
-<footer>Cards built from in-game screenshots of <a href="https://www.retrobowl.me/" rel="noopener">Retro Bowl</a> by New Star Games. Fan collection, not affiliated.</footer>
+<footer>Cards built from in-game screenshots of Retro Bowl (Nintendo Switch) by New Star Games. Fan collection, not affiliated.</footer>
 
 <dialog id="viewer" aria-label="Card viewer">
   <div class="viewer">
