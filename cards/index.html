@@ -44,13 +44,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ---------- Header: night game ---------- */
 .hero{position:relative;text-align:center;padding:56px 16px 0;overflow:hidden}
-.lights{position:absolute;inset:0 0 auto;height:120px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6vw}
-.light{width:84px;height:44px;margin-top:18px;
+.lights{position:absolute;top:0;left:0;right:0;bottom:116px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6vw}
+.light{width:84px;display:flex;flex-direction:column;align-items:center;padding-top:18px}
+.light::before{content:"";flex:none;width:84px;height:44px;
   background:
     radial-gradient(circle at 50% 50%,#fff 0 5px,transparent 6px) 0 0/14px 14px,
     #3a3170;
   box-shadow:0 0 0 4px var(--ink),0 0 60px 18px rgba(255,240,180,.18)}
-.light::after{content:"";display:block;width:8px;height:300px;margin:44px auto 0;background:#3a3170;box-shadow:0 0 0 4px var(--ink)}
+.light::after{content:"";flex:1;width:8px;background:#3a3170;box-shadow:0 0 0 4px var(--ink)}
 @media (max-width:719px){.lights{display:none}.hero{padding-top:32px}}
 .kickers{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
 .proto{display:inline-block;color:var(--ink);font-size:20px;padding:4px 12px 2px;transform:rotate(-3deg);
@@ -64,12 +65,7 @@ h1{position:relative;z-index:1;max-width:1100px;margin:18px auto 10px;font-weigh
     8px 8px 0 var(--red),12px 12px 0 var(--ink)}
 .tag{position:relative;z-index:1;margin:6px 0 10px;color:var(--white);font-size:clamp(22px,3vw,30px)}
 .tag b{font-weight:400;color:var(--yellow)}
-.save{position:relative;z-index:1;max-width:620px;margin:0 auto 26px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);line-height:1.2;text-wrap:balance}
-
-.scoreboard{position:relative;z-index:1;display:inline-grid;grid-auto-flow:column;gap:4px;background:var(--ink);padding:4px;margin-bottom:-28px;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
-.scoreboard div{background:#0f0c22;padding:6px 20px 4px;min-width:110px}
-.scoreboard span{display:block;font-size:16px;color:var(--muted)}
-.scoreboard strong{display:block;font-weight:400;font-size:44px;color:#ff9b3d;text-shadow:0 0 10px rgba(255,155,61,.55)}
+.save{position:relative;z-index:1;max-width:620px;margin:0 auto 40px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);line-height:1.2;text-wrap:balance}
 
 .field{height:120px;margin-top:0;
   background:
@@ -79,7 +75,7 @@ h1{position:relative;z-index:1;max-width:1100px;margin:18px auto 10px;font-weigh
 
 /* ---------- Filters ---------- */
 main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
-.controls{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:16px 18px 14px;margin:0 auto 34px;display:grid;gap:12px}
+.controls{position:relative;z-index:2;background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:16px 18px 14px;margin:-84px auto 34px;display:grid;gap:12px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .filters{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:12px}
@@ -220,10 +216,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   <h1><span>30 TEAMS,</span> <span>4 SEASONS EACH,</span> <span>1 COACH</span></h1>
   <p class="tag">Career highlights from the <b>Retro Bowl</b> greats I've coached</p>
   <p class="save">Every player here comes from one save file, where I coached almost every team in the league for four seasons each.</p>
-  <div class="scoreboard" aria-label="Collection totals">
-    <div><span>CARDS</span><strong id="sbCards">0</strong></div>
-    <div><span>TEAMS</span><strong id="sbTeams">0</strong></div>
-  </div>
   <div class="field" aria-hidden="true"></div>
 </header>
 
@@ -560,8 +552,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   // ---- load ----
   fetch(MANIFEST, {cache:"no-cache"}).then(r => r.json()).then(m => {
     state.all = (m.cards||[]).filter(c => c && c.front && c.back && c.team && c.position);
-    $("sbCards").textContent = state.all.length;
-    $("sbTeams").textContent = new Set(state.all.map(c=>c.team)).size;
     renderAll();
   }).catch(() => {
     $("binder").innerHTML = `<div class="empty-state"><strong>CAN'T FIND THE CARDS</strong>The card list didn't load. Try refreshing the page.</div>`;
